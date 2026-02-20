@@ -1,0 +1,233 @@
+:root {
+    /* Dark Theme Variables */
+    --bg-main: #20212c;
+    --bg-sidebar: #2b2c37;
+    --bg-card: #2b2c37;
+    --text-main: #ffffff;
+    --text-sec: #828fa3;
+    --accent: #635fc7;
+    --accent-hover: #a8a4ff;
+    --lines: #3e3f4e;
+}
+
+.light-theme {
+    --bg-main: #f4f7fd;
+    --bg-sidebar: #ffffff;
+    --bg-card: #ffffff;
+    --text-main: #000112;
+    --text-sec: #828fa3;
+    --lines: #e4ebfa;
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Plus Jakarta Sans', sans-serif; 
+}
+
+body { 
+    background-color: var(--bg-main); 
+    color: var(--text-main); 
+    transition: 0.3s; 
+}
+
+.app-container { 
+    display: flex; 
+    height: 100vh; 
+}
+
+
+.sidebar {
+    width: 300px;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--lines);
+    display: flex;
+    flex-direction: column;
+    padding: 30px 0;
+}
+
+.logo { 
+    display: flex; 
+    align-items: center; 
+    padding: 0 30px 50px; 
+    gap: 10px; 
+
+}
+.logo-icon span { 
+    display: inline-block; 
+    width: 6px; 
+    height: 25px; 
+    background: var(--accent); 
+    border-radius: 2px; 
+    margin: 1px; 
+}
+
+.sidebar-title { 
+    color: var(--text-sec); 
+    font-size: 12px; 
+    letter-spacing: 2px; 
+    padding: 0 30px 20px; 
+}
+
+.board-item {
+    padding: 15px 30px;
+    border-radius: 0 30px 30px 0;
+    cursor: pointer;
+    font-weight: bold;
+    color: var(--text-sec);
+    margin-right: 20px;
+}
+.board-item.active { 
+    background: var(--accent); 
+    color: white; 
+}
+.board-item.create-board { 
+    color: var(--accent); 
+}
+
+.bottom-controls { 
+    margin-top: auto; 
+    padding: 0 20px; 
+}
+.theme-toggle {
+    background: var(--bg-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+    border-radius: 6px;
+}
+
+.switch { 
+    position: relative; 
+    display: inline-block; 
+    width: 40px; 
+    height: 20px; 
+}
+.switch input { 
+    opacity: 0; 
+    width: 0; 
+    height: 0; 
+}
+.slider {
+    position: absolute; 
+    cursor: pointer; 
+    top: 0; 
+    left: 0; 
+    right: 0; 
+    bottom: 0;
+    background-color: var(--accent); 
+    transition: .4s; 
+    border-radius: 34px;
+}
+.slider:before {
+    position: absolute; 
+    content: ""; 
+    height: 14px; 
+    width: 14px; 
+    left: 3px; 
+    bottom: 3px;
+    background-color: white; 
+    transition: .4s; 
+    border-radius: 50%;
+}
+input:checked + .slider:before { 
+    transform: translateX(20px); 
+}
+
+.main-content { 
+    flex-grow: 1; 
+    display: flex; 
+    flex-direction: column; 
+}
+.top-bar {
+    height: 90px;
+    background: var(--bg-sidebar);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    border-bottom: 1px solid var(--lines);
+}
+
+.add-task-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.board-columns { 
+    display: flex; 
+    gap: 20px; 
+    padding: 25px; 
+    overflow-x: auto; 
+    flex-grow: 1; 
+}
+.column { 
+    width: 280px; 
+    flex-shrink: 0; 
+}
+.column-title { 
+    color: var(--text-sec); 
+    font-size: 12px; 
+    letter-spacing: 2px; 
+    margin-bottom: 20px; 
+}
+.dot { 
+    height: 12px; 
+    width: 12px; 
+    border-radius: 50%; 
+    display: inline-block; 
+    margin-right: 10px; 
+}
+.todo { 
+    background: #49c4e5; 
+}
+.doing { 
+    background: #8471f2; 
+}
+.done { 
+    background: #67e2ae; 
+}
+
+.task-card {
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+.task-card h4 { 
+    margin-bottom: 8px; 
+    font-size: 15px; 
+}
+.task-card p { 
+    color: var(--text-sec); 
+    font-size: 12px; 
+    font-weight: bold; 
+}
+
+.new-column-placeholder {
+    width: 280px;
+    background: linear-gradient(180deg, rgba(43, 44, 55, 0.25) 0%, rgba(43, 44, 55, 0.12) 100%);
+    border-radius: 6px;
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-sec);
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.qwerty{
+    margin-top: 10px;
+    padding-left: 30px;
+}
